@@ -165,5 +165,5 @@ void order(@RequestBody NewOrder n, Principal p) {
     require(rows == 1, "This order cannot be cancelled");
     return ResponseEntity.noContent().build();
   }
-a
+
 }
