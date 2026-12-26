@@ -4,8 +4,10 @@ import java.math.BigDecimal;
 import java.security.Principal;
 import java.util.*;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -150,4 +152,18 @@ void order(@RequestBody NewOrder n, Principal p) {
     return db.queryForList("SELECT c.order_id,u.username rider,o.distance_km,o.total,c.amount,c.created_at "
         + "FROM commissions c JOIN users u ON u.id=c.rider_id JOIN orders o ON o.id=c.order_id ORDER BY c.created_at DESC");
   }
+
+    @PostMapping("/orders/{id}/cancel")
+  public ResponseEntity<Void> cancel(@PathVariable long id, Principal p) {
+    int rows = db.update(
+        "UPDATE orders SET status='CANCELLED' WHERE id=? "
+        + "AND customer_id=(SELECT id FROM users WHERE username=?) "
+        + "AND status IN ('PLACED','ASSIGNED') "
+        + "AND paid IS NOT TRUE",
+        id, p.getName());
+
+    require(rows == 1, "This order cannot be cancelled");
+    return ResponseEntity.noContent().build();
+  }
+a
 }

@@ -10,6 +10,7 @@ import './language.js';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import RestaurantMenu from "./RestaurantMenu.jsx";
 
+
 let auth = '';
 
 // API function
@@ -449,32 +450,26 @@ if (formData.payment === 'UPI') {
         Refresh
       </button>
 
-      <Table
+           <Table
         rows={orders}
         action={o =>
-          role === 'DELIVERY' && o.status === 'ASSIGNED' ? (
-
+          role === 'CUSTOMER' && ['PLACED', 'ASSIGNED'].includes(o.status) && o.paid === 'No' ? (
+            <button
+              onClick={() => {
+                if (window.confirm('Cancel this order?'))
+                  send(`/orders/${o.id}/cancel`, {});
+              }}
+            >
+              Cancel order
+            </button>
+          ) : role === 'DELIVERY' && o.status === 'ASSIGNED' ? (
             <button
               onClick={() =>
-                send(
-                  `/delivery/orders/${o.id}/delivered`,
-                  {}
-                )
+                send(`/delivery/orders/${o.id}/delivered`, {})
               }
             >
               Mark delivered
             </button>
-
-          ) : role === 'ADMIN' && o.status === 'PLACED' ? (
-
-            <Form
-              fields={['rider', 'distanceKm']}
-              label="Assign"
-              onSubmit={d =>
-                send(`/admin/orders/${o.id}/assign`, d)
-              }
-            />
-
           ) : null
         }
       />
