@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+:root{--brand:#08734f;--brand-dark:#055a3e;--ink:#14291f;--muted:#5d7269;--line:#dce7e2;--bg:#f4f8f6}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1100px;padding:16px;font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+p:empty{display:none}
+h1{color:var(--brand);font-size:2rem;margin:8px 0 16px}
+h2{font-size:1.3rem;margin:32px 0 12px}
+
+input,select{font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid #08734f40;outline-offset:1px;border-color:var(--brand)}
+button{font:inherit;font-weight:600;padding:11px 18px;border:0;border-radius:8px;background:var(--brand);color:#fff;cursor:pointer;transition:background .2s}
+button:hover{background:var(--brand-dark)}
+
+/* customer order card */
+#root > form{display:flex;flex-wrap:wrap;gap:12px;padding:24px;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px #14291f0d}
+#root > form > select[name=menuId]{flex:1;min-width:220px}
+#root > form input[name=qty]{width:100px}
+#root > form input[name=address]{flex:1;min-width:220px;margin-right:8px}
+#root > form button[type=button]{margin-right:8px;background:#e5f2ec;color:var(--brand)}
+#root > form iframe{margin-top:12px;border-radius:10px}
+#root > form > button[type=submit]{margin-left:auto;min-width:180px}
+
+/* log out */
+#root > button{background:#fff;color:var(--brand);border:1px solid var(--line)}
+#root > button:hover{background:#e5f2ec}
+
+/* orders table */
+.wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px #14291f0d}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px 16px;text-align:left;white-space:nowrap}
+th{background:#eaf4ef;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+td{border-top:1px solid var(--line)}
+tbody tr:hover{background:#f7fbf9}
+td a{color:var(--brand);font-weight:500}
+td form{display:flex;gap:8px}
+td input{width:120px;padding:8px}
+td button{padding:8px 14px}
+
+.error{color:#a4231d;background:#fdeceb;border:1px solid #f5c6c3;border-radius:8px;padding:12px 16px}
+@media(max-width:600px){#root > form{padding:16px}#root > form > button[type=submit]{width:100%}}
+
+.checkout-section {
+  background: #f5f8f6;
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 15px;
+  border: 1px solid #dce7e1;
+}
+
+.checkout-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.checkout-item {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.checkout-total {
+  background: white;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 12px;
+}
+
+.checkout-section form {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.checkout-section form select,
+.checkout-section form input {
+  padding: 12px;
+  margin: 10px 0;
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.checkout-section form button {
+  background: #087653;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.checkout-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantity-controls button {
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+.remove-btn {
+  background: #ffe5e5;
+  color: #c62828;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.empty-cart {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+@media(max-width: 600px) {
+  .checkout-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .checkout-total {
+    text-align: left;
+  }
+}
+
+/* DELIVERY BOY COMMISSION */
+
+.commission-section {
+  background: #f5f8f6;
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 15px;
+  border: 1px solid #dce7e1;
+}
+
+.commission-section h2 {
+  color: #087653;
+}
+
+.commission-total {
+  background: white;
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #dce7e1;
+}
+
+.commission-total h1 {
+  color: #087653;
+  font-size: 32px;
+}
+
+.commission-section button {
+  background: #087653;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
