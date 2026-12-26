@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from 'react';
-import './home.css';
+import './Home.css';
 import Categories from './Categories.jsx';
 import Restaurants from './Restaurants.jsx';
 
