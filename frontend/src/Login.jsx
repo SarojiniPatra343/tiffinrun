@@ -1,5 +1,5 @@
 
-import './login.css';
+import './Login.css';
 
 function AuthForm({ title, button, passwordType, onSubmit }) {
   const submit = e => {
