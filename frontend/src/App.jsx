@@ -571,15 +571,18 @@ function App() {
     });
 
   // Register
-  const register = d =>
-    run(async () => {
+  
+const register = d =>
+  run(async () => {
 
-      auth = '';
+    auth = '';
 
-      await api('/register', d);
+    await api('/register', d);
 
-      await login(d);
-    });
+    alert('Registration successful!');
+
+    await login(d);
+  });
 
   // Logout
   const logout = () => {
