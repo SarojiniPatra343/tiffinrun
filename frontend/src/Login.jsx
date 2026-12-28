@@ -41,7 +41,9 @@ function AuthForm({ title, button, passwordType, onSubmit, askMobile }) {
           autoComplete={passwordType}
           required
         />
-
+{askMobile && (
+  <small>Your number will be shared with your delivery person.</small>
+)}
         <button type="submit">{button}</button>
       </form>
     </section>

@@ -139,3 +139,9 @@
         font-size: 28px;
     }
 }
+.auth-section small {
+  display: block;
+  margin: 4px 0 10px;
+  font-size: 12px;
+  color: #666;
+}
