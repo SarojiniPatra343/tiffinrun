@@ -1,7 +1,7 @@
 
 import './Login.css';
 
-function AuthForm({ title, button, passwordType, onSubmit }) {
+function AuthForm({ title, button, passwordType, onSubmit, askMobile }) {
   const submit = e => {
     e.preventDefault();
     onSubmit(Object.fromEntries(new FormData(e.target)));
@@ -19,6 +19,20 @@ function AuthForm({ title, button, passwordType, onSubmit }) {
           autoComplete="username"
           required
         />
+
+        {askMobile && (
+          <input
+            name="mobile"
+            type="tel"
+            inputMode="numeric"
+            placeholder="Enter mobile number"
+            autoComplete="tel-national"
+            pattern="[6-9][0-9]{9}"
+            maxLength={10}
+            title="Enter a valid 10-digit mobile number"
+            required
+          />
+        )}
 
         <input
           name="password"
@@ -62,6 +76,7 @@ export default function Login({ onLogin, onRegister }) {
           button="Create account"
           passwordType="new-password"
           onSubmit={onRegister}
+          askMobile
         />
 
       </div>

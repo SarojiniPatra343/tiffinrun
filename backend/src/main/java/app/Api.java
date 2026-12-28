@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RestController
 @RequestMapping("/api")
 public class Api {
-  record Account(String username, String password) {}
+  record Account(String username, String password, String mobile) {}
   record CartItem(long id, int quantity) {}
 
 record NewOrder(
@@ -43,14 +43,24 @@ record NewOrder(
   }
 
   private void create(Account a, String role) {
-    require(a.username() != null && a.username().matches("\\w{3,30}"), "Invalid username");
-    require(a.password() != null && a.password().length() >= 8 && a.password().length() <= 72, "Password: 8-72 characters");
-    try {
-      db.update("INSERT INTO users(username,password,role) VALUES(?,?,?)", a.username(), enc.encode(a.password()), role);
-    } catch (org.springframework.dao.DuplicateKeyException e) {
-      require(false, "Username taken");
-    }
+  require(a.username() != null && a.username().matches("\\w{3,30}"), "Invalid username");
+  require(a.password() != null && a.password().length() >= 8 && a.password().length() <= 72, "Password: 8-72 characters");
+
+  String mobile = null; // riders are saved without a mobile
+  if ("CUSTOMER".equals(role)) {
+    mobile = a.mobile();
+    require(mobile != null && mobile.matches("[6-9]\\d{9}"), "Enter a valid 10-digit mobile number");
+    Integer count = db.queryForObject("SELECT COUNT(*) FROM users WHERE mobile=?", Integer.class, mobile);
+    require(count != null && count == 0, "Mobile number already registered");
   }
+
+  try {
+    db.update("INSERT INTO users(username,password,role,mobile) VALUES(?,?,?,?)",
+        a.username(), enc.encode(a.password()), role, mobile);
+  } catch (org.springframework.dao.DuplicateKeyException e) {
+    require(false, "Username or mobile number already taken");
+  }
+}
 
   @PostMapping("/register") void register(@RequestBody Account a) { create(a, "CUSTOMER"); }
   @PostMapping("/admin/riders") void rider(@RequestBody Account a) { create(a, "DELIVERY"); }
