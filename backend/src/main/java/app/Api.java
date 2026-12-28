@@ -132,9 +132,16 @@ void order(@RequestBody NewOrder n, Principal p) {
     return db.queryForList(ORDERS + "JOIN users u ON u.id=o.customer_id WHERE u.username=?", p.getName());
   }
 
-  @GetMapping("/delivery/orders") List<Map<String, Object>> assigned(Principal p) {
-    return db.queryForList(ORDERS + "JOIN users u ON u.id=o.rider_id WHERE u.username=?", p.getName());
-  }
+ @GetMapping("/delivery/orders") List<Map<String, Object>> assigned(Principal p) {
+  return db.queryForList(
+      "SELECT o.id,m.name item,o.qty,o.total,o.address,o.payment,"
+      + "IF(o.paid,'Yes','No') paid,o.status,"
+      + "IF(o.status='ASSIGNED',c.mobile,NULL) mobile "
+      + "FROM orders o JOIN menu m ON m.id=o.menu_id "
+      + "JOIN users u ON u.id=o.rider_id "
+      + "JOIN users c ON c.id=o.customer_id "
+      + "WHERE u.username=?", p.getName());
+}
 
   @PostMapping("/delivery/orders/{id}/delivered") void delivered(@PathVariable long id, Principal p) {
     engine.deliver(id, p.getName());

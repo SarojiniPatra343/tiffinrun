@@ -101,16 +101,18 @@ function Table({ rows, action }) {
               {cols.map(c => (
                 <td key={c}>
                   {c === 'address' ? (
-                    <a
-                      target="_blank"
-                      rel="noreferrer"
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[c])}`}
-                    >
-                      {r[c]}
-                    </a>
-                  ) : (
-                    r[c]
-                  )}
+  <a
+    target="_blank"
+    rel="noreferrer"
+    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[c])}`}
+  >
+    {r[c]}
+  </a>
+) : c === 'mobile' && r[c] ? (
+  <a href={`tel:+91${r[c]}`}>📞 {r[c]}</a>
+) : (
+  r[c]
+)}
                 </td>
               ))}
 
