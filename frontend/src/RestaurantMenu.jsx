@@ -31,11 +31,11 @@ function Menu({ restaurant }) {
     );
   }
 
-  const quantityOf = (item) =>
-    cart.find((c) => c.id === `r-${item.id}`)?.quantity || 0;
+ const quantityOf = (item) =>
+  cart.find((c) => c.id === item.id)?.quantity || 0;
 
   const change = (item, by) => {
-    const id = `r-${item.id}`;
+    const id = item.id;
     setCart((prev) => {
       if (!prev.some((c) => c.id === id)) {
         return [...prev, { id, name: item.name, price: item.price, quantity: 1 }];
