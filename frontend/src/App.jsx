@@ -9,13 +9,14 @@ import LocationPicker from './LocationPicker.jsx';
 import './language.js';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import RestaurantMenu from "./RestaurantMenu.jsx";
-
+const API_BASE = "https://tiffinrun-backend.onrender.com";
 
 let auth = '';
 
 // API function
+
 async function api(path, body) {
-  const res = await fetch('/api' + path, {
+  const res = await fetch(API_BASE + '/api' + path, {
     method: body ? 'POST' : 'GET',
     headers: {
       'Content-Type': 'application/json',
