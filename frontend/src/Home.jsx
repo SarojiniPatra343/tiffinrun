@@ -1,42 +1,45 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import './Home.css';
-import Categories from './Categories.jsx';
+import Categories from "./Categories";
 import Restaurants from './Restaurants.jsx';
 
-const iconList = [
-  [/cola|sprite|thums|fanta|limca|soda/i, '🥤'],
-  [/coffee|chai/i, '☕'],
-  [/lassi|shake|buttermilk/i, '🥛'],
-  [/juice/i, '🧃'],
-  [/water/i, '💧'],
-  [/ice cream/i, '🍨'],
-  [/brownie/i, '🍫'],
-  [/rasgulla|rasmalai|jamun|kheer|halwa|chhena/i, '🍮'],
-  [/pizza/i, '🍕'],
-  [/burger/i, '🍔'],
-  [/sandwich/i, '🥪'],
-  [/fries/i, '🍟'],
-  [/noodles|pasta/i, '🍜'],
-  [/momos/i, '🥟'],
-  [/roll/i, '🌯'],
-  [/fish/i, '🐟'],
-  [/chicken|mutton/i, '🍗'],
-  [/egg/i, '🍳'],
-  [/biryani|rice|pulao|pongal|poha/i, '🍚'],
-  [/dosa|uttapam|paratha|naan|roti|chapati|bhature/i, '🫓'],
-  [/samosa|pakoda|vada|tikki|puri/i, '🥙'],
+// First match wins. Change extensions to match your files.
+const imageList = [
+  [/cola|sprite|thums|fanta|limca|soda/i, 'soft-drink.png'],
+  [/coffee|chai/i, 'tea-coffee.png'],
+  [/lassi|shake|buttermilk/i, 'lassi.png'],
+  [/juice/i, 'juice.png'],
+  [/water/i, 'water.png'],
+  [/pizza/i, 'pizza.png'],
+  [/sandwich/i, 'sandwich.png'],
+  [/fries/i, 'fries.png'],
+  [/roll/i, 'roll.png'],
+  [/ice.?cream|kulfi/i, 'ice-cream.png'],
+  [/cake|pastry/i, 'cakes.png'],
+  [/brownie|rasgulla|rasmalai|jamun|kheer|halwa|chhena/i, 'dessert.png'],
+  [/biryani/i, 'biryani.png'],
+  [/burger/i, 'burgers.png'],
+  [/pasta/i, 'pasta.png'],
+  [/salad/i, 'salad.png'],
+  [/khichdi/i, 'khichdi.png'],
+  [/dosa|uttapam/i, 'dosa.png'],
+  [/chole|bhature/i, 'chole-bhature.png'],
+  [/noodle|chowmein|manchurian|fried rice|momo|chilli (chicken|paneer)/i, 'chinese.png'],
+  [/paneer|dal|rajma|naan|roti|paratha/i, 'north-indian.png'],
+  [/fish/i, 'fish.png'],
+  [/chicken|mutton/i, 'chicken.png'],
+  [/egg/i, 'egg.png'],
+  [/rice|pulao|pongal|poha/i, 'rice.png'],
+  [/samosa|pakoda|vada|tikki|puri/i, 'snacks.png'],
 ];
 
-const getIcon = name =>
-  iconList.find(([pattern]) => pattern.test(name))?.[1] ?? '🍲';
+const getImage = name =>
+  imageList.find(([pattern]) => pattern.test(name))?.[1] ?? 'food.png';
 
 const getSavedCart = () => {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem('tiffinrun_cart')
-    );
-
+    const saved = JSON.parse(localStorage.getItem('tiffinrun_cart'));
     return Array.isArray(saved) ? saved : [];
   } catch {
     return [];
@@ -44,7 +47,6 @@ const getSavedCart = () => {
 };
 
 export default function Home({ onOrder }) {
-
   const [dishes, setDishes] = useState([]);
   const [search, setSearch] = useState('');
   const [pick, setPick] = useState(null);
@@ -58,16 +60,13 @@ export default function Home({ onOrder }) {
 
   // Save cart whenever it changes
   useEffect(() => {
-    localStorage.setItem(
-      'tiffinrun_cart',
-      JSON.stringify(cart)
-    );
+    localStorage.setItem('tiffinrun_cart', JSON.stringify(cart));
   }, [cart]);
 
   // Fetch menu from backend
   useEffect(() => {
     fetch('/api/menu')
-      .then(res => res.ok ? res.json() : [])
+      .then(res => (res.ok ? res.json() : []))
       .then(data => {
         setDishes(Array.isArray(data) ? data : []);
       })
@@ -80,31 +79,23 @@ export default function Home({ onOrder }) {
   }, [search, pick]);
 
   // Filter menu
-  const shown = dishes.filter(dish =>
-    dish.name.toLowerCase().includes(search.toLowerCase()) &&
-    (!pick || pick.test(dish.name))
+  const shown = dishes.filter(
+    dish =>
+      dish.name.toLowerCase().includes(search.toLowerCase()) &&
+      (!pick || pick.test(dish.name))
   );
 
   // Add food to cart
   const addToCart = dish => {
-
-    const id = String(
-      dish._id || dish.id || dish.name
-    );
+    const id = String(dish._id || dish.id || dish.name);
 
     setCart(prev => {
-
-      const existing = prev.find(
-        item => item.id === id
-      );
+      const existing = prev.find(item => item.id === id);
 
       if (existing) {
         return prev.map(item =>
           item.id === id
-            ? {
-                ...item,
-                quantity: item.quantity + 1
-              }
+            ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
@@ -115,16 +106,13 @@ export default function Home({ onOrder }) {
           id,
           name: dish.name,
           price: Number(dish.price) || 0,
-          quantity: 1
-        }
+          quantity: 1,
+        },
       ];
     });
 
     setToast(`${dish.name} added to cart successfully!`);
-
-    setTimeout(() => {
-      setToast('');
-    }, 2500);
+    setTimeout(() => setToast(''), 2500);
   };
 
   // Increase quantity
@@ -132,10 +120,7 @@ export default function Home({ onOrder }) {
     setCart(prev =>
       prev.map(item =>
         item.id === id
-          ? {
-              ...item,
-              quantity: item.quantity + 1
-            }
+          ? { ...item, quantity: item.quantity + 1 }
           : item
       )
     );
@@ -147,10 +132,7 @@ export default function Home({ onOrder }) {
       prev
         .map(item =>
           item.id === id
-            ? {
-                ...item,
-                quantity: item.quantity - 1
-              }
+            ? { ...item, quantity: item.quantity - 1 }
             : item
         )
         .filter(item => item.quantity > 0)
@@ -159,31 +141,21 @@ export default function Home({ onOrder }) {
 
   // Remove item
   const removeItem = id => {
-    setCart(prev =>
-      prev.filter(item => item.id !== id)
-    );
+    setCart(prev => prev.filter(item => item.id !== id));
   };
 
   // Cart calculations
-  const cartCount = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   const cartTotal = cart.reduce(
-    (total, item) =>
-      total + item.price * item.quantity,
+    (total, item) => total + item.price * item.quantity,
     0
   );
 
   // Login / Checkout
   const handleOrder = () => {
-
     // Save latest cart before navigation
-    localStorage.setItem(
-      'tiffinrun_cart',
-      JSON.stringify(cart)
-    );
+    localStorage.setItem('tiffinrun_cart', JSON.stringify(cart));
 
     if (onOrder) {
       onOrder(cart);
@@ -192,14 +164,9 @@ export default function Home({ onOrder }) {
 
   // Checkout only if cart contains items
   const handleCheckout = () => {
-
     if (cart.length === 0) {
       setToast('Please add food items to your cart first!');
-
-      setTimeout(() => {
-        setToast('');
-      }, 2500);
-
+      setTimeout(() => setToast(''), 2500);
       return;
     }
 
@@ -207,13 +174,12 @@ export default function Home({ onOrder }) {
   };
 
   const openRestaurant = restaurant => {
-  const slug = restaurant.name.toLowerCase().replaceAll(' ', '-');
-  navigate(`/restaurant/${slug}`);
-};
+    const slug = restaurant.name.toLowerCase().replaceAll(' ', '-');
+    navigate(`/restaurant/${slug}`);
+  };
 
   return (
     <div className="home">
-
       {/* SUCCESS POPUP */}
       {toast && (
         <div className="toast-message">
@@ -225,17 +191,9 @@ export default function Home({ onOrder }) {
       {/* NAVBAR */}
       <nav>
         <strong>Tiffin<span>Run</span></strong>
-
         <a href="#menu">Menu</a>
-
-        <a href="#cart">
-          🛒 Cart ({cartCount})
-        </a>
-
-        <button
-          className="link"
-          onClick={handleOrder}
-        >
+        <a href="#cart">🛒 Cart ({cartCount})</a>
+        <button className="link" onClick={handleOrder}>
           Log in
         </button>
       </nav>
@@ -250,17 +208,13 @@ export default function Home({ onOrder }) {
             and a delivery partner brings it over.
           </p>
 
-          <button onClick={handleOrder}>
-            Order now
-          </button>
-
+          <button onClick={handleOrder}>Order now</button>
           <a href="#menu">See menu</a>
         </div>
 
         <div className="art">
           <div className="rider">
             <span aria-hidden="true">🛵</span>
-
             <img
               src="/rider.png"
               alt="Delivery partner"
@@ -269,11 +223,7 @@ export default function Home({ onOrder }) {
           </div>
 
           {['🍛', '🍲', '🥤'].map((icon, i) => (
-            <span
-              key={icon}
-              className={`float f${i}`}
-              aria-hidden="true"
-            >
+            <span key={icon} className={`float f${i}`} aria-hidden="true">
               {icon}
             </span>
           ))}
@@ -284,16 +234,14 @@ export default function Home({ onOrder }) {
       <Categories
         onPick={pattern => {
           setPick(pattern);
-
           document.getElementById('menu')?.scrollIntoView({
-            behavior: 'smooth'
+            behavior: 'smooth',
           });
         }}
       />
 
       {/* MENU */}
       <section id="menu">
-
         <h2>On the menu</h2>
 
         <input
@@ -303,105 +251,62 @@ export default function Home({ onOrder }) {
         />
 
         <div className="dish-grid">
-
           {shown.slice(0, limit).map(dish => (
-
-            <div
-              className="dish-card"
-              key={dish._id || dish.id || dish.name}
-            >
-
+            <div className="dish-card" key={dish._id || dish.id || dish.name}>
               <div className="dish-icon">
-                {getIcon(dish.name)}
+                <img
+                  className="dish-photo"
+                  src={`/categories/${getImage(dish.name)}`}
+                  alt={dish.name}
+                />
               </div>
-
               <h3>{dish.name}</h3>
-
               <p>₹{Number(dish.price) || 0}</p>
-
               <button onClick={() => addToCart(dish)}>
                 🛒 Add to Cart
               </button>
-
             </div>
-
           ))}
-
         </div>
 
-        {shown.length === 0 && (
-          <p>No dishes found.</p>
-        )}
+        {shown.length === 0 && <p>No dishes found.</p>}
 
         {shown.length > limit && (
-          <button onClick={() => setLimit(limit + 12)}>
-            Show more
-          </button>
+          <button onClick={() => setLimit(limit + 12)}>Show more</button>
         )}
 
         {pick && (
-          <button onClick={() => setPick(null)}>
-            Show All Dishes
-          </button>
+          <button onClick={() => setPick(null)}>Show All Dishes</button>
         )}
-
       </section>
 
       {/* CART */}
       <section id="cart" className="cart-section">
-
         <h2>🛒 Your Shopping Cart ({cartCount})</h2>
 
         {cart.length === 0 ? (
-
           <div className="empty-cart">
             <h3>🛍️ Your cart is empty!</h3>
-
-            <p>
-              Add your favourite food items to get started.
-            </p>
-
+            <p>Add your favourite food items to get started.</p>
             <a href="#menu">Explore Menu</a>
           </div>
-
         ) : (
-
           <>
-
             <div className="cart-items">
-
               {cart.map(item => (
-
                 <div className="cart-item" key={item.id}>
-
                   <div>
                     <h3>{item.name}</h3>
-                    <p>
-                      ₹{item.price} × {item.quantity}
-                    </p>
+                    <p>₹{item.price} × {item.quantity}</p>
                   </div>
 
                   <div className="quantity-controls">
-
-                    <button
-                      onClick={() => decreaseQty(item.id)}
-                    >
-                      −
-                    </button>
-
+                    <button onClick={() => decreaseQty(item.id)}>−</button>
                     <span>{item.quantity}</span>
-
-                    <button
-                      onClick={() => increaseQty(item.id)}
-                    >
-                      +
-                    </button>
-
+                    <button onClick={() => increaseQty(item.id)}>+</button>
                   </div>
 
-                  <strong>
-                    ₹{item.price * item.quantity}
-                  </strong>
+                  <strong>₹{item.price * item.quantity}</strong>
 
                   <button
                     className="remove-btn"
@@ -409,29 +314,17 @@ export default function Home({ onOrder }) {
                   >
                     Remove
                   </button>
-
                 </div>
-
               ))}
-
             </div>
 
             <div className="cart-total">
-
               <h3>Total Items: {cartCount}</h3>
-
               <h2>Total Amount: ₹{cartTotal}</h2>
-
-              <button onClick={handleCheckout}>
-                Proceed to Checkout
-              </button>
-
+              <button onClick={handleCheckout}>Proceed to Checkout</button>
             </div>
-
           </>
-
         )}
-
       </section>
 
       {/* RESTAURANTS */}
@@ -439,9 +332,7 @@ export default function Home({ onOrder }) {
 
       {/* FOOTER */}
       <footer className="site-footer">
-
         <div className="site-footer-grid">
-
           <div>
             <h2>Tiffin<span>Run</span></h2>
             <p>Hot food, carried to your door.</p>
@@ -467,15 +358,10 @@ export default function Home({ onOrder }) {
             <p>Cuttack</p>
             <p>Puri</p>
           </div>
-
         </div>
 
-        <p className="site-footer-copy">
-          © 2026 TiffinRun
-        </p>
-
+        <p className="site-footer-copy">© 2026 TiffinRun</p>
       </footer>
-
     </div>
   );
 }
