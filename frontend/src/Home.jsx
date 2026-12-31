@@ -1,41 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import './Home.css';
-import Categories from "./Categories";
+import Categories, { FoodImage, getImage } from './Categories';
 import Restaurants from './Restaurants.jsx';
-
-// First match wins. Change extensions to match your files.
-const imageList = [
-  [/cola|sprite|thums|fanta|limca|soda/i, 'soft-drink.png'],
-  [/coffee|chai/i, 'tea-coffee.png'],
-  [/lassi|shake|buttermilk/i, 'lassi.png'],
-  [/juice/i, 'juice.png'],
-  [/water/i, 'water.png'],
-  [/pizza/i, 'pizza.png'],
-  [/sandwich/i, 'sandwich.png'],
-  [/fries/i, 'fries.png'],
-  [/roll/i, 'roll.png'],
-  [/ice.?cream|kulfi/i, 'ice-cream.png'],
-  [/cake|pastry/i, 'cakes.png'],
-  [/brownie|rasgulla|rasmalai|jamun|kheer|halwa|chhena/i, 'dessert.png'],
-  [/biryani/i, 'biryani.png'],
-  [/burger/i, 'burgers.png'],
-  [/pasta/i, 'pasta.png'],
-  [/salad/i, 'salad.png'],
-  [/khichdi/i, 'khichdi.png'],
-  [/dosa|uttapam/i, 'dosa.png'],
-  [/chole|bhature/i, 'chole-bhature.png'],
-  [/noodle|chowmein|manchurian|fried rice|momo|chilli (chicken|paneer)/i, 'chinese.png'],
-  [/paneer|dal|rajma|naan|roti|paratha/i, 'north-indian.png'],
-  [/fish/i, 'fish.png'],
-  [/chicken|mutton/i, 'chicken.png'],
-  [/egg/i, 'egg.png'],
-  [/rice|pulao|pongal|poha/i, 'rice.png'],
-  [/samosa|pakoda|vada|tikki|puri/i, 'snacks.png'],
-];
-
-const getImage = name =>
-  imageList.find(([pattern]) => pattern.test(name))?.[1] ?? 'food.png';
 
 const getSavedCart = () => {
   try {
@@ -50,7 +17,6 @@ export default function Home({ onOrder }) {
   const [dishes, setDishes] = useState([]);
   const [search, setSearch] = useState('');
   const [pick, setPick] = useState(null);
-  const [limit, setLimit] = useState(12);
 
   // Load previously saved cart
   const [cart, setCart] = useState(getSavedCart);
@@ -72,11 +38,6 @@ export default function Home({ onOrder }) {
       })
       .catch(() => setDishes([]));
   }, []);
-
-  // Reset pagination when filtering
-  useEffect(() => {
-    setLimit(12);
-  }, [search, pick]);
 
   // Filter menu
   const shown = dishes.filter(
@@ -242,7 +203,7 @@ export default function Home({ onOrder }) {
 
       {/* MENU */}
       <section id="menu">
-        <h2>On the menu</h2>
+        <h2>On the menu ({shown.length} of {dishes.length})</h2>
 
         <input
           placeholder="Search food or drinks"
@@ -251,12 +212,13 @@ export default function Home({ onOrder }) {
         />
 
         <div className="dish-grid">
-          {shown.slice(0, limit).map(dish => (
+          {shown.map(dish => (
             <div className="dish-card" key={dish._id || dish.id || dish.name}>
               <div className="dish-icon">
-                <img
+                <FoodImage
+                  key={getImage(dish.name)}
                   className="dish-photo"
-                  src={`/categories/${getImage(dish.name)}`}
+                  file={getImage(dish.name)}
                   alt={dish.name}
                 />
               </div>
@@ -270,10 +232,6 @@ export default function Home({ onOrder }) {
         </div>
 
         {shown.length === 0 && <p>No dishes found.</p>}
-
-        {shown.length > limit && (
-          <button onClick={() => setLimit(limit + 12)}>Show more</button>
-        )}
 
         {pick && (
           <button onClick={() => setPick(null)}>Show All Dishes</button>
